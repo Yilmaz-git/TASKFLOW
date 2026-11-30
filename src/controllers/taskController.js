@@ -17,8 +17,8 @@ const writeTasks = async (tasks) => {
 const getAllTasks = async (req, res) => {
     try {
         let tasks = await readTasks();
-const { status, priority, search, page, limit, sortBy, order } = req.query;
-        
+        const { status, priority, search, page, limit, sortBy, order } = req.query;
+
 
         if (status) {
             tasks = tasks.filter(task => task.status === status);
@@ -28,83 +28,83 @@ const { status, priority, search, page, limit, sortBy, order } = req.query;
             tasks = tasks.filter(task => task.priority === priority);
         }
 
-// Search tasks by title or description
+        // Search tasks by title or description
         if (search) {
-    if (typeof search !== "string") {
-        return res.status(400).json({
-            message: "Search must be a string"
-        });
-    }
+            if (typeof search !== "string") {
+                return res.status(400).json({
+                    message: "Search must be a string"
+                });
+            }
 
-    tasks = tasks.filter(task =>
-        task.title.toLowerCase().includes(search.toLowerCase()) ||
-        task.description.toLowerCase().includes(search.toLowerCase())
-    );
-}
+            tasks = tasks.filter(task =>
+                task.title.toLowerCase().includes(search.toLowerCase()) ||
+                task.description.toLowerCase().includes(search.toLowerCase())
+            );
+        }
 
-// Sorting
-const allowedSortFields = ["title", "priority", "createdAt"];
+        // Sorting
+        const allowedSortFields = ["title", "priority", "createdAt"];
 
-if (sortBy) {
-    if (!allowedSortFields.includes(sortBy)) {
-        return res.status(400).json({
-            message: "Invalid sort field"
-        });
-    }
+        if (sortBy) {
+            if (!allowedSortFields.includes(sortBy)) {
+                return res.status(400).json({
+                    message: "Invalid sort field"
+                });
+            }
 
-if (order && !["asc", "desc"].includes(order)) {
-    return res.status(400).json({
-        message: "Order must be asc or desc"
-    });
-}
+            if (order && !["asc", "desc"].includes(order)) {
+                return res.status(400).json({
+                    message: "Order must be asc or desc"
+                });
+            }
 
-    const sortOrder = order === "desc" ? -1 : 1;
+            const sortOrder = order === "desc" ? -1 : 1;
 
-tasks.sort((a, b) => {
-    if (sortBy === "priority") {
-        const priorityOrder = {
-            low: 1,
-            medium: 2,
-            high: 3
-        };
+            tasks.sort((a, b) => {
+                if (sortBy === "priority") {
+                    const priorityOrder = {
+                        low: 1,
+                        medium: 2,
+                        high: 3
+                    };
 
-        return (priorityOrder[a.priority] - priorityOrder[b.priority]) * sortOrder;
-    }
+                    return (priorityOrder[a.priority] - priorityOrder[b.priority]) * sortOrder;
+                }
 
-    return a[sortBy].localeCompare(b[sortBy]) * sortOrder;
-});
-}
+                return a[sortBy].localeCompare(b[sortBy]) * sortOrder;
+            });
+        }
 
-// Pagination
-// Pagination validation
-const currentPage = page === undefined ? 1 : Number(page);
-const itemsPerPage = limit === undefined ? 10 : Number(limit);
+        // Pagination
+        // Pagination validation
+        const currentPage = page === undefined ? 1 : Number(page);
+        const itemsPerPage = limit === undefined ? 10 : Number(limit);
 
-if (!Number.isInteger(currentPage) || currentPage < 1) {
-    return res.status(400).json({
-        message: "Page must be a positive integer"
-    });
-}
+        if (!Number.isInteger(currentPage) || currentPage < 1) {
+            return res.status(400).json({
+                message: "Page must be a positive integer"
+            });
+        }
 
-if (!Number.isInteger(itemsPerPage) || itemsPerPage < 1 || itemsPerPage > 100) {
-    return res.status(400).json({
-        message: "Limit must be an integer between 1 and 100"
-    });
-}
+        if (!Number.isInteger(itemsPerPage) || itemsPerPage < 1 || itemsPerPage > 100) {
+            return res.status(400).json({
+                message: "Limit must be an integer between 1 and 100"
+            });
+        }
 
-const startIndex = (currentPage - 1) * itemsPerPage;
+        const startIndex = (currentPage - 1) * itemsPerPage;
 
-const paginatedTasks = tasks.slice(
-    startIndex,
-    startIndex + itemsPerPage
-);
+        const paginatedTasks = tasks.slice(
+            startIndex,
+            startIndex + itemsPerPage
+        );
 
         res.status(200).json({
-    totalTasks: tasks.length,
-    currentPage,
-    totalPages: Math.ceil(tasks.length / itemsPerPage),
-    tasks: paginatedTasks
-});
+            totalTasks: tasks.length,
+            currentPage,
+            totalPages: Math.ceil(tasks.length / itemsPerPage),
+            tasks: paginatedTasks
+        });
 
     } catch (error) {
         res.status(500).json({ message: "Server error" });

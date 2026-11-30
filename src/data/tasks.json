@@ -11,22 +11,32 @@
   },
   {
     "id": 2,
-    "title": "Test Default Status",
-    "description": "Testing default task status",
+    "title": "Design Database Schema",
+    "description": "Prepare the data model for tasks and users",
     "assignee": "Zeynep",
     "priority": "medium",
-    "status": "pending",
-    "createdAt": "2026-11-24T19:07:59.435Z",
-    "updatedAt": "2026-11-24T19:07:59.435Z"
+    "status": "completed",
+    "createdAt": "2026-11-25T09:30:00.000Z",
+    "updatedAt": "2026-11-26T14:00:00.000Z"
   },
   {
     "id": 3,
-    "title": "Test Default Status",
-    "description": "Testing default task status",
+    "title": "Implement Login API",
+    "description": "Create the authentication endpoint for users",
+    "assignee": "Musa",
+    "priority": "high",
+    "status": "in-progress",
+    "createdAt": "2026-11-26T10:15:00.000Z",
+    "updatedAt": "2026-11-27T11:45:00.000Z"
+  },
+  {
+    "id": 4,
+    "title": "Write API Documentation",
+    "description": "Document all TASKFLOW endpoints with examples",
     "assignee": "Zeynep",
-    "priority": "medium",
+    "priority": "low",
     "status": "pending",
-    "createdAt": "2026-11-24T19:20:02.674Z",
-    "updatedAt": "2026-11-24T19:20:02.674Z"
+    "createdAt": "2026-11-27T16:20:00.000Z",
+    "updatedAt": "2026-11-27T16:20:00.000Z"
   }
 ]
